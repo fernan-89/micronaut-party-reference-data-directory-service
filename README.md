@@ -6,14 +6,14 @@
 
 ## Overview
 
-The Thinklab Party Reference Data Directory Service (formerly "Company Service") is a reactive microservice for the authoritative management of the complete lifecycle of corporate entities (`Organisation`), their subordinate units (`OrganisationUnit`, formerly "Branch"), contacts, and billing configurations. It implements the BIAN (Banking Industry Architecture Network) `party-reference-data-directory` Service Domain: every route follows the `/{behavior-qualifier}` convention (`initiate`, `retrieve`, `update`, `control`) instead of ad-hoc REST CRUD verbs — see ADR-013/014/015. Developed using Java 21 and the Micronaut Framework, this service utilizes strict Hexagonal Architecture (Ports and Adapters) combined with a fully Reactive Stack to ensure high throughput, zero-blocking I/O, and absolute structural maintainability.
+The Thinklab Party Reference Data Directory Service (formerly "Company Service") is a reactive microservice for the authoritative management of the complete lifecycle of corporate entities (`Organisation`), their subordinate units (`OrganisationUnit`, formerly "Branch"), contacts, and billing configurations. It implements the BIAN (Banking Industry Architecture Network) `party-reference-data-directory` Service Domain: every route follows the `/{behavior-qualifier}` convention (`initiate`, `retrieve`, `update`, `control`) instead of ad-hoc REST CRUD verbs — see ADR-013/014/015. Developed using Java 25 and the Micronaut Framework, this service utilizes strict Hexagonal Architecture (Ports and Adapters) combined with a fully Reactive Stack to ensure high throughput, zero-blocking I/O, and absolute structural maintainability.
 
 Designed under strict Site Reliability Engineering (SRE) and Zero-Trust principles, the service features deterministic containerization, Ahead-of-Time (AOT) bytecode optimizations, and resilient telemetry pipelines capable of surviving transient infrastructure failures.
 
 ## Technology Stack
 
-* **Runtime:** Java 21 LTS (Project Loom / Virtual Threads enabled)
-* **Framework:** Micronaut 4.4.2 (AOT Optimized, reflection-free DI and Serde)
+* **Runtime:** Java 25 LTS (Project Loom / Virtual Threads enabled)
+* **Framework:** Micronaut 5 (AOT Optimized, reflection-free DI and Serde)
 * **Reactive Engine:** Project Reactor (Mono / Flux)
 * **Persistence:** Reactive MongoDB utilizing BSON Binary UUID Subtype 4 for optimized indexing
 * **Observability:** W3C Trace Context, SLF4J, Logback (Async), SRE Forensics, and Project Reactor Hooks
@@ -64,7 +64,7 @@ End-to-end traceability across non-blocking asynchronous thread boundaries is gu
 
 ### 5. Zero-Trust Containerization & AOT Packaging (ADR-011)
 
-* **Distroless & Non-Root Execution:** The production image (`gcr.io/distroless/java21-debian12:nonroot`) executes strictly as UID 65532 without shell access.
+* **Distroless & Non-Root Execution:** The production image (`gcr.io/distroless/java25-debian13:nonroot`) executes strictly as UID 65532 without shell access.
 * **Immutable Filesystems:** Kubernetes deployments enforce `readOnlyRootFilesystem: true` and drop `ALL` capabilities.
 
 ---
