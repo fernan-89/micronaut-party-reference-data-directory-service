@@ -2,8 +2,8 @@ package com.thinklab.application.usecase;
 
 import com.thinklab.application.dto.request.CreateOrganisationRequest;
 import com.thinklab.domain.model.Organisation;
-import com.thinklab.domain.port.HashServicePort;
 import com.thinklab.domain.repository.OrganisationRepository;
+import com.thinklab.kit.domain.HashServicePort;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

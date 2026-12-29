@@ -4,7 +4,7 @@ import com.thinklab.application.dto.request.CreateOrganisationRequest;
 import com.thinklab.application.dto.response.OrganisationResponse;
 import com.thinklab.application.mapper.OrganisationMapper;
 import com.thinklab.domain.repository.OrganisationRepository;
-import com.thinklab.domain.port.HashServicePort;
+import com.thinklab.kit.domain.HashServicePort;
 import jakarta.inject.Singleton;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

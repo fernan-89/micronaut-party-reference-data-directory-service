@@ -5,7 +5,6 @@ import com.thinklab.application.dto.request.CreateOrganisationRequest;
 import com.thinklab.application.dto.response.OrganisationResponse;
 import com.thinklab.application.mapper.OrganisationMapper;
 import com.thinklab.application.usecase.ControlOrganisationUnitUseCase;
-import com.thinklab.domain.exception.BusinessException;
 import com.thinklab.domain.exception.DuplicateOrganisationException;
 import com.thinklab.domain.exception.InvalidOrganisationStatusException;
 import com.thinklab.domain.exception.OrganisationNotFoundException;
@@ -23,6 +22,7 @@ import com.thinklab.infrastructure.adapter.out.persistence.entity.OrganisationDo
 import com.thinklab.infrastructure.adapter.out.persistence.entity.OrganisationDocument.OrganisationPersistenceMapper;
 import com.thinklab.infrastructure.adapter.out.persistence.entity.OrganisationDocument.OrganisationUnitDocument;
 import com.thinklab.infrastructure.config.OpenApiConfig;
+import com.thinklab.kit.domain.BusinessException;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import reactor.core.publisher.Mono;
