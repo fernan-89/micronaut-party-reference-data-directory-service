@@ -2,8 +2,8 @@ package com.thinklab.application.usecase;
 
 import com.thinklab.application.dto.request.CaptureOrganisationContactRequest;
 import com.thinklab.application.mapper.OrganisationMapper;
-import com.thinklab.domain.port.HashServicePort;
 import com.thinklab.domain.repository.OrganisationRepository;
+import com.thinklab.kit.domain.HashServicePort;
 import jakarta.inject.Singleton;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
