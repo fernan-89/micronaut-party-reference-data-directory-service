@@ -14,6 +14,7 @@ import com.thinklab.domain.model.Organisation.ContactRole;
 import com.thinklab.domain.model.Organisation.OrganisationStatus;
 import com.thinklab.domain.model.Organisation.OrganisationUnit;
 import com.thinklab.infrastructure.adapter.out.persistence.entity.OrganisationDocument;
+import com.thinklab.kit.data.ServiceDatabase;
 import org.bson.BsonObjectId;
 import org.bson.conversions.Bson;
 import org.bson.types.ObjectId;
@@ -23,7 +24,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 import reactor.test.StepVerifier;
 
@@ -52,7 +52,7 @@ class OrganisationMongoRepositoryAdapterTest {
         when(mongoClient.getDatabase("thinklab_company_db")).thenReturn(mongoDatabase);
         when(mongoDatabase.getCollection("organisations", OrganisationDocument.class)).thenReturn(mongoCollection);
         when(mongoCollection.withCodecRegistry(any())).thenReturn(mongoCollection);
-        repositoryAdapter = new OrganisationMongoRepositoryAdapter(mongoClient, "mongodb://localhost:27017/thinklab_company_db");
+        repositoryAdapter = new OrganisationMongoRepositoryAdapter(new ServiceDatabase(mongoClient, "mongodb://localhost:27017/thinklab_company_db"));
     }
 
     @Test
