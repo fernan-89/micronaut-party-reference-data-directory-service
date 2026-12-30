@@ -152,7 +152,7 @@ class CoverageCompletionTest {
         assertEquals(OrganisationUnitStatus.ACTIVE, org.getOrganisationUnits().get(0).status());
         assertThrows(InvalidOrganisationStatusException.class, () -> org.suspendUnit(second));
         org.reactivateUnit(second);
-        assertThrows(IllegalArgumentException.class, () -> org.suspendUnit(UUID.randomUUID()));
+        assertThrows(OrganisationNotFoundException.class, () -> org.suspendUnit(UUID.randomUUID()));
     }
 
     @Test

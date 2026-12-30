@@ -1,6 +1,7 @@
 package com.thinklab.domain.model;
 
 import com.thinklab.domain.exception.InvalidOrganisationStatusException;
+import com.thinklab.domain.exception.OrganisationNotFoundException;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -181,7 +182,7 @@ public class Organisation {
             }
         }
         if (index == -1) {
-            throw new IllegalArgumentException("OrganisationUnit not found within aggregate: " + unitId);
+            throw new OrganisationNotFoundException(String.format("OrganisationUnit [%s] could not be found in the organisation.", unitId));
         }
         OrganisationUnit current = organisationUnits.get(index);
         if (current.status() == targetStatus) {
