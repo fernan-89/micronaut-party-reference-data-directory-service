@@ -1,6 +1,7 @@
 package com.thinklab.domain.model;
 
 import com.thinklab.domain.exception.InvalidOrganisationStatusException;
+import com.thinklab.domain.exception.OrganisationNotFoundException;
 import com.thinklab.domain.model.Organisation.Billing;
 import com.thinklab.domain.model.Organisation.Contact;
 import com.thinklab.domain.model.Organisation.ContactRole;
@@ -95,7 +96,7 @@ class OrganisationTest {
     void testSuspendUnknownUnitFails() {
         Organisation organisation = Organisation.createNew(UUID.randomUUID(), "Acme Inc", "Acme", "12345678000199", null);
 
-        assertThrows(IllegalArgumentException.class, () -> organisation.suspendUnit(UUID.randomUUID()));
+        assertThrows(OrganisationNotFoundException.class, () -> organisation.suspendUnit(UUID.randomUUID()));
     }
 
     @Test
