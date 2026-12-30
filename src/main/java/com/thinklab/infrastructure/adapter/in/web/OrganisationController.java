@@ -110,12 +110,12 @@ public class OrganisationController {
                 .map(HttpResponse::ok);
     }
 
-    /** Behavior Qualifier: {@code retrieve} (collection). Lists the caller's own Organisation (a list of zero or one, ADR-016). */
+    /** Behavior Qualifier: {@code retrieve} (collection). Lists the caller's own Organisation (a list of zero or one, ADR-016). A whole list, never a stream: what fails inside a stream reaches the caller as a 500. */
     @Get("/retrieve")
-    public Flux<OrganisationResponse> retrieveAll(@Header(TENANT_HEADER) @NotBlank String tenantId) {
+    public Mono<List<OrganisationResponse>> retrieveAll(@Header(TENANT_HEADER) @NotBlank String tenantId) {
         log.info("[ACTION: RETRIEVE_ORGANISATIONS] Received request to list all organisations");
 
-        return Flux.defer(() -> retrieveOrganisationsUseCase.execute(UUID.fromString(tenantId)));
+        return Flux.defer(() -> retrieveOrganisationsUseCase.execute(UUID.fromString(tenantId))).collectList();
     }
 
     /** Behavior Qualifier: {@code update}. Updates basic Organisation info. */
