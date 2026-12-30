@@ -112,7 +112,7 @@ class OrganisationControllerTest {
         when(retrieveOrganisationsUseCase.execute(organisationId)).thenReturn(Flux.just(sampleResponse));
 
         StepVerifier.create(organisationController.retrieveAll(organisationId.toString()))
-                .assertNext(res -> assertEquals("Acme Corp", res.corporateName()))
+                .assertNext(list -> assertEquals(List.of(sampleResponse), list))
                 .verifyComplete();
     }
 
